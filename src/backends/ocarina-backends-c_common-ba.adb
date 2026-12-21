@@ -32,6 +32,7 @@
 with Ada.Strings.Fixed;
 
 with Ocarina.Instances.Queries;
+with Ocarina.AADL_Values;
 with Ocarina.Namet;
 with Locations;
 with Utils;
@@ -794,9 +795,9 @@ package body Ocarina.Backends.C_Common.BA is
 
       Nb_Dispatch_Transitions := 0;
 
-      --  /** compute the number of all « on dispatch » transitions
+      --  /** compute the number of all Â« on dispatch Â» transitions
       --  that stems from the state "List_Node"
-      --  i.e. have « BATN.Display_Name (List_Node) » as source state.
+      --  i.e. have Â« BATN.Display_Name (List_Node) Â» as source state.
       --
       if not BANu.Is_Empty (BATN.Transitions (BA)) then
          Behav_Transition := BATN.First_Node (BATN.Transitions (BA));
@@ -864,9 +865,9 @@ package body Ocarina.Backends.C_Common.BA is
 
                Nb_Dispatch_Transitions := 0;
 
-               --  /** compute the number of all « on dispatch » transitions
+               --  /** compute the number of all Â« on dispatch Â» transitions
                --  that stems from the state "List_Node"
-               --  i.e. have « BATN.Display_Name (List_Node) » as source state.
+               --  i.e. have Â« BATN.Display_Name (List_Node) Â» as source state.
                --
                if not BANu.Is_Empty (BATN.Transitions (BA)) then
                   Behav_Transition := BATN.First_Node (BATN.Transitions (BA));
@@ -1279,10 +1280,10 @@ package body Ocarina.Backends.C_Common.BA is
       Dispatch_Trigger_Event          : Node_Id;
    begin
 
-      --  /** compute the number of all « dispatch triggers » of all
+      --  /** compute the number of all Â« dispatch triggers Â» of all
       --  on dispatch transitions transitions that stem from the state
       --  "Complete_State"
-      --  i.e. have « BATN.Display_Name (Complete_State) » as source state.
+      --  i.e. have Â« BATN.Display_Name (Complete_State) Â» as source state.
       --
       if not BANu.Is_Empty (BATN.Transitions (BA)) then
          Behav_Transition := BATN.First_Node (BATN.Transitions (BA));
@@ -1656,10 +1657,10 @@ package body Ocarina.Backends.C_Common.BA is
       Dispatch_Trigger_Event    : Node_Id;
    begin
 
-      --  /** compute the number of all « dispatch triggers » of all
+      --  /** compute the number of all Â« dispatch triggers Â» of all
       --  on dispatch transitions transitions that stem from the state
       --  "Complete_State"
-      --  i.e. have « BATN.Display_Name (Complete_State) » as source state.
+      --  i.e. have Â« BATN.Display_Name (Complete_State) Â» as source state.
       --
       if not BANu.Is_Empty (BATN.Transitions (BA)) then
          Behav_Transition := BATN.First_Node (BATN.Transitions (BA));
@@ -1754,9 +1755,9 @@ package body Ocarina.Backends.C_Common.BA is
       Source                    : Node_Id;
    begin
 
-      --  /** compute the number of all « on dispatch » transitions
+      --  /** compute the number of all Â« on dispatch Â» transitions
       --  that stems from the state "Complete_State"
-      --  i.e. have « BATN.Display_Name (Complete_State) » as source state.
+      --  i.e. have Â« BATN.Display_Name (Complete_State) Â» as source state.
       --
       if not BANu.Is_Empty (BATN.Transitions (BA)) then
          Behav_Transition := BATN.First_Node (BATN.Transitions (BA));
@@ -2953,8 +2954,8 @@ package body Ocarina.Backends.C_Common.BA is
          Operator   => CTU.Op_Equal_Equal,
          Right_Expr => RE (RE_Execution));
 
-      --  Make a « switch case » statement on all the
-      --  « execution » states
+      --  Make a Â« switch case Â» statement on all the
+      --  Â« execution Â» states
 
       State := BATN.First_Node (BATN.States (BA));
 
@@ -2978,9 +2979,9 @@ package body Ocarina.Backends.C_Common.BA is
                     (BATN.Display_Name (List_Node)),
                   Switch_Labels);
 
-               --  /** go over all transitions that have « s1 »
+               --  /** go over all transitions that have Â« s1 Â»
                --  as source state. In the case of one transition
-               --  without condition, we don't make an « if » statement,
+               --  without condition, we don't make an Â« if Â» statement,
                --  instead we map the actions and then we update the
                --  current state with the destination state of
                --  the transition. **/
@@ -3098,7 +3099,7 @@ package body Ocarina.Backends.C_Common.BA is
 --  /*
 --  /** 1) For all transitions that have the initial state as
 --  a source state. In the case of a single transition without condtition,
---  we don't make an « if » statement, instead we map the actions and then
+--  we don't make an Â« if Â» statement, instead we map the actions and then
 --  we update the __po_hi_producer_current_state with the destination
 --  state of the transition.
 --  **/
@@ -3121,8 +3122,8 @@ package body Ocarina.Backends.C_Common.BA is
 --
 --     /* update the current state */
 --    __po_hi_producer_current_state = __po_hi_producer_states_array[2];
---  }/** we add « else » statement if there is a transition with
---     « otherwise » condition **/
+--  }/** we add Â« else Â» statement if there is a transition with
+--     Â« otherwise Â» condition **/
 --
       BA := Get_Behavior_Specification (S);
 
@@ -3130,7 +3131,7 @@ package body Ocarina.Backends.C_Common.BA is
 
 --  1) For all transitions that have the initial state as a source state.
 --  In the case of a single transition without condition, we don't make an
---  « if » statement, instead we map the actions and then we update the
+--  Â« if Â» statement, instead we map the actions and then we update the
 --  current_state with the destination state of the transition.
 
       N := Message_Comment
@@ -3198,19 +3199,19 @@ package body Ocarina.Backends.C_Common.BA is
          WDeclarations, WStatements);
 
 --  /** 2) Now we examine __po_hi_producer_current_state if it is not a
---    « complete » state, i.e. it is an « execution » state, then we
---  should proceed transitions until reaching a « complete » state. **/
+--    Â« complete Â» state, i.e. it is an Â« execution Â» state, then we
+--  should proceed transitions until reaching a Â« complete Â» state. **/
 --
 --  while (__po_hi_producer_current_state.kind == __po_hi_execution)
 --  {
---  --  --  /** we make a « switch case » statement on all the
---  « execution » states **/
+--  --  --  /** we make a Â« switch case Â» statement on all the
+--  Â« execution Â» states **/
 --  switch (__po_hi_producer_current_state.name)
 --  {
 --  --  --  case s1:
---  /** go over all transitions that have « s1 » as source state.
+--  /** go over all transitions that have Â« s1 Â» as source state.
 --  In the case of one transition without condition, we don't make an
---  « if » statement, instead we map the actions and then we update the
+--  Â« if Â» statement, instead we map the actions and then we update the
 --  __po_hi_producer_current_state with the destination state of the
 --   transition. **/
 --
@@ -3226,8 +3227,8 @@ package body Ocarina.Backends.C_Common.BA is
 --  --  --    /* update the current state */
 --  __po_hi_producer_current_state = __po_hi_producer_states_array[1];
 --  }
---  /** There is a transition with « otherwise » condition, then we add
---     « else » statement **/
+--  /** There is a transition with Â« otherwise Â» condition, then we add
+--     Â« else Â» statement **/
 --  else
 --  { /* actions */
 --    ......
@@ -3239,11 +3240,11 @@ package body Ocarina.Backends.C_Common.BA is
 --
 --  case s2:
 --
---  /** go over all transitions that have « s2 » as source state.
+--  /** go over all transitions that have Â« s2 Â» as source state.
 --  In the case of one transition without condition, we don't make an
---  « if » statement, instead we map the actions and the we update the
+--  Â« if Â» statement, instead we map the actions and the we update the
 --  __po_hi_producer_current_state with the destination state of the
---   transition. Idem que « s1 » **/
+--   transition. Idem que Â« s1 Â» **/
 --
 --  /* actions */
 --   ....
@@ -3477,8 +3478,8 @@ package body Ocarina.Backends.C_Common.BA is
          & " from which 'on dispatch' transitions are started.");
       CTU.Append_Node_To_List (N, Statements);
 
-      --  Make a « switch case » statement on all the
-      --  « complete » states
+      --  Make a Â« switch case Â» statement on all the
+      --  Â« complete Â» states
 
       State := BATN.First_Node (BATN.States (BA));
 
@@ -3507,8 +3508,8 @@ package body Ocarina.Backends.C_Common.BA is
                     (BATN.Display_Name (List_Node)),
                   Switch_Labels);
 
-               --  /** go over all « on dispatch » transitions that have
-               --  « BATN.Display_Name (List_Node) » as source state.
+               --  /** go over all Â« on dispatch Â» transitions that have
+               --  Â« BATN.Display_Name (List_Node) Â» as source state.
                --  Then we make an "if" on the index of "on dispatch"
                --  transition to execute (index_transition_to_execute)
                --  received from activity.c
@@ -3592,9 +3593,9 @@ package body Ocarina.Backends.C_Common.BA is
       CTU.Append_Node_To_List (N, Statements);
 
       --  2) Now we examine __po_hi_producer_current_state if
-      --  it is not a « complete » state, i.e. it is an « execution »
+      --  it is not a Â« complete Â» state, i.e. it is an Â« execution Â»
       --  state, then we should proceed transitions until reaching
-      --  a « complete » state.
+      --  a Â« complete Â» state.
       --
 
       N := Message_Comment
@@ -3634,7 +3635,7 @@ package body Ocarina.Backends.C_Common.BA is
       --    test__ba__backend__alpha_type tmp2;
       --
       --    /** 1) mapping actions of the transition having the
-      --    « on dispatch » condition **/
+      --    Â« on dispatch Â» condition **/
       --
       --    ...
       --
@@ -3642,9 +3643,9 @@ package body Ocarina.Backends.C_Common.BA is
       --    __po_hi_producer_current_state = __po_hi_producer_states_array[1];
       --
       --    /** 3) Now we examine __po_hi_producer_current_state if
-      --    it is not a « complete » state, i.e. it is an « execution » state,
+      --    it is not a Â« complete Â» state, i.e. it is an Â« execution Â» state,
       --    then we should proceed transitions until reaching
-      --    a « complete » state. **/
+      --    a Â« complete Â» state. **/
       --
 
       BA := Get_Behavior_Specification (S);
@@ -3678,7 +3679,7 @@ package body Ocarina.Backends.C_Common.BA is
                                 (Dispatch_Transition)))
          then
             --  1) mapping actions of the transition having
-            --  the « on dispatch » condition
+            --  the Â« on dispatch Â» condition
 
             N := Message_Comment
               ("1) Mapping actions of the transition having "
@@ -3695,9 +3696,9 @@ package body Ocarina.Backends.C_Common.BA is
          Update_Current_State (E, BA, Dispatch_Transition, Statements);
 
          --  3) Now we examine __po_hi_producer_current_state if
-         --  it is not a « complete » state, i.e. it is an « execution »
+         --  it is not a Â« complete Â» state, i.e. it is an Â« execution Â»
          --  state,then we should proceed transitions until reaching
-         --  a « complete » state.
+         --  a Â« complete Â» state.
          --
          if Behavior_State_Kind'Val
            (Search_State_Kind (BA, BATN.Destination (Dispatch_Transition)))
@@ -4081,12 +4082,16 @@ package body Ocarina.Backends.C_Common.BA is
       pragma Assert (BATN.Kind (Node) = K_For_Cond_Structure
                      or else BATN.Kind (Node) = K_ForAll_Cond_Structure);
 
-      Pre_Cond       : Node_Id;
-      Post_Cond      : Node_Id;
-      Used_Type      : Node_Id;
-      init_value     : Node_Id;
-      Condition      : Node_Id;
-      For_Statements : constant List_Id := New_List (CTN.K_Statement_List);
+      Used_Type       : Node_Id;
+      Init_Value      : Node_Id;
+      Upper_Value     : Node_Id;
+      Element_Name    : Name_Id;
+      Loop_Statements : constant List_Id := New_List (CTN.K_Statement_List);
+      If_Statements   : constant List_Id := New_List (CTN.K_Statement_List);
+      Stop_Statements : constant List_Id := New_List (CTN.K_Statement_List);
+      Next_Statements : constant List_Id := New_List (CTN.K_Statement_List);
+      Continue_Name   : constant Name_Id :=
+        Get_String_Name ("_ba_for_continue");
    begin
 
       if BATN.Kind (In_Element_Values (Node)) = BATN.K_Integer_Range then
@@ -4094,46 +4099,85 @@ package body Ocarina.Backends.C_Common.BA is
          Used_Type := Map_Used_Type (BATN.Corresponding_Declaration
                                      (BATN.Classifier_Ref (Node)));
 
-         init_value := Evaluate_BA_Integer_Value
+         Init_Value := Evaluate_BA_Integer_Value
            (BATN.Lower_Int_Val (In_Element_Values (Node)),
             S,
             Declarations,
             Statements);
-
-         Pre_Cond := Make_Variable_Declaration
-           (Defining_Identifier => Make_Defining_Identifier
-              (BATN.Display_Name (Element_Idt (Node))),
-            Used_Type           => Used_Type,
-            Value               => init_value);
-
-         Condition := CTU.Make_Expression
-           (Left_Expr  => Make_Defining_Identifier
-              (BATN.Display_Name (Element_Idt (Node))),
-            Operator   => CTU.Op_Less_Equal,
-            Right_Expr => Evaluate_BA_Integer_Value
-              (BATN.Upper_Int_Val (In_Element_Values (Node)),
-               S,
-               Declarations,
-               Statements));
-
-         Post_Cond := CTU.Make_Expression
-              (Left_Expr  => Make_Defining_Identifier
-                   (BATN.Display_Name (Element_Idt (Node))),
-               Operator   => CTU.Op_Plus_Plus,
-               Right_Expr => No_Node);
+         Upper_Value := Evaluate_BA_Integer_Value
+           (BATN.Upper_Int_Val (In_Element_Values (Node)),
+            S,
+            Declarations,
+            Statements);
+         Element_Name := BATN.Display_Name (Element_Idt (Node));
 
          Map_C_Behav_Acts
            (Node         => Node,
             S            => S,
             Declarations => Declarations,
-            WStatements  => For_Statements);
+            WStatements  => Loop_Statements);
 
-         CTU.Append_Node_To_List
-           (CTU.Make_For_Statement
-              (Pre_Cond   => Pre_Cond,
-               Condition  => Condition,
-               Post_Cond  => Post_Cond,
-               Statements => For_Statements),
+         --  Test after the body, before incrementing the iterator. In
+         --  particular, never increment a maximum-valued upper bound.
+         --  Using >= also stops if the body reduces a variable upper bound.
+         Append_Node_To_List
+           (Message_Comment
+              ("Stop at the inclusive upper bound before incrementing "
+               & "to avoid integer overflow."),
+            Loop_Statements);
+         Append_Node_To_List
+           (Make_Assignment_Statement
+              (Variable_Identifier => Make_Defining_Identifier (Continue_Name),
+               Expression          =>
+                 Make_Literal (CV.New_Int_Value (0, 1, 10))),
+            Stop_Statements);
+         Append_Node_To_List
+           (Make_Expression
+              (Left_Expr => Make_Defining_Identifier (Element_Name),
+               Operator  => CTU.Op_Plus_Plus),
+            Next_Statements);
+         Append_Node_To_List
+           (Make_If_Statement
+              (Condition => Make_Expression
+                 (Left_Expr  => Make_Defining_Identifier (Element_Name),
+                  Operator   => CTU.Op_Greater_Equal,
+                  Right_Expr => Upper_Value),
+               Statements      => Stop_Statements,
+               Else_Statements => Next_Statements),
+            Loop_Statements);
+
+         --  The guard skips empty ranges and gives each nested loop its own
+         --  scope for the iterator and continuation flag.
+         Append_Node_To_List
+           (Make_Variable_Declaration
+              (Defining_Identifier => Make_Defining_Identifier (Element_Name),
+               Used_Type           => Used_Type,
+               Value               => Init_Value),
+            If_Statements);
+         Append_Node_To_List
+           (Make_Variable_Declaration
+              (Defining_Identifier => Make_Defining_Identifier (Continue_Name),
+               Used_Type           => Make_Defining_Identifier
+                 (Get_String_Name ("int")),
+               Value               =>
+                 Make_Literal (CV.New_Int_Value (1, 1, 10))),
+            If_Statements);
+         Append_Node_To_List
+           (Make_While_Statement
+              (Condition  => Make_Defining_Identifier (Continue_Name),
+               Statements => Loop_Statements),
+            If_Statements);
+         --  Match the conversion performed by the iterator initialization,
+         --  including mixed signed and unsigned types in an empty range.
+         Append_Node_To_List
+           (Make_If_Statement
+              (Condition => Make_Expression
+                 (Left_Expr  => Make_Type_Conversion
+                    (Subtype_Mark => Used_Type,
+                     Expression   => Init_Value),
+                  Operator   => CTU.Op_Less_Equal,
+                  Right_Expr => Upper_Value),
+               Statements => If_Statements),
             Statements);
 
       else
@@ -5292,6 +5336,63 @@ package body Ocarina.Backends.C_Common.BA is
 
    end Evaluate_BA_Simple_Expression;
 
+   -------------------------
+   -- Ensure_Modulo_Macro --
+   -------------------------
+
+   function Ensure_Modulo_Macro return Name_Id is
+      Macro_Name : constant Name_Id := Get_String_Name ("ocarina_ba_mod");
+      Definition_Name : constant Name_Id :=
+        Get_String_Name ("ocarina_ba_mod(ba_left, ba_right)");
+      Existing_Node : Node_Id := CTN.First_Node
+        (CTN.Declarations (Current_File));
+      New_Line : constant String :=
+        " " & Character'Val (92) & ASCII.LF & "  ";
+      --  These unevaluated operands give zero the same promoted common type
+      --  as left % right, without inspecting AADL classifiers or C widths.
+      Common_Zero : constant String :=
+        "(0 ? (ba_left) : (0 ? (ba_right) : 0))";
+      Divisor : constant String := "(" & Common_Zero & " + (ba_right))";
+      Remainder : constant String := "((ba_left) % (ba_right))";
+      Definition : constant String :=
+        "((" & Divisor & " < 1 && "
+        & Divisor & " == (" & Common_Zero & " - 1))" & New_Line
+        & " ? 0 : (" & Remainder & New_Line
+        & " + ((" & Remainder & " != 0 && " & New_Line
+        & "     ((" & Remainder & " < 1) != (" & Divisor & " < 1)))"
+        & New_Line & "    ? " & Divisor & " : 0)))";
+   begin
+      while Present (Existing_Node) loop
+         if CTN.Kind (Existing_Node) = CTN.K_Define_Statement
+           and then CTN.Name (CTN.Defining_Identifier (Existing_Node)) =
+             Definition_Name
+         then
+            return Macro_Name;
+         end if;
+         Existing_Node := CTN.Next_Node (Existing_Node);
+      end loop;
+
+      Append_Node_To_List
+        (Message_Comment
+           ("BA mod expands as a C99 expression and may evaluate operands "
+            & "more than once. Unevaluated conditional operands preserve "
+            & "the common C integer type for the divisor and minus one."),
+         CTN.Declarations (Current_File));
+      Append_Node_To_List
+        (Message_Comment
+           ("Handle a signed divisor of -1 before remainder to avoid "
+            & "MIN % -1 overflow. Add the divisor only to a nonzero "
+            & "remainder of the opposite sign; this addition cannot "
+            & "overflow. Comparisons with one also work for unsigned types."),
+         CTN.Declarations (Current_File));
+      Append_Node_To_List
+        (Make_Define_Statement
+           (Make_Defining_Identifier (Definition_Name, False),
+            Make_Defining_Identifier (Get_String_Name (Definition), False)),
+         CTN.Declarations (Current_File));
+      return Macro_Name;
+   end Ensure_Modulo_Macro;
+
    ----------------------
    -- Evaluate_BA_Term --
    ----------------------
@@ -5315,7 +5416,6 @@ package body Ocarina.Backends.C_Common.BA is
    begin
 
       N := BATN.First_Node (Factors (Node));
-
       Left_Expr := Evaluate_BA_Factor (N, Is_Out_Parameter,
                                        Subprogram_Root,
                                        Declarations, Statements,
@@ -5345,7 +5445,14 @@ package body Ocarina.Backends.C_Common.BA is
             if Right_Expr /= No_Node and then
               Op /= Op_None
             then
-               Expr := Make_Expression (Left_Expr, Op, Right_Expr);
+               if Op = Op_Modulo then
+                  Expr := Make_Call_Profile
+                    (Make_Defining_Identifier
+                       (Ensure_Modulo_Macro, False),
+                     Make_List_Id (Left_Expr, Right_Expr));
+               else
+                  Expr := Make_Expression (Left_Expr, Op, Right_Expr);
+               end if;
                Left_Expr := Expr;
                Op := Op_None;
                Right_Expr := No_Node;
@@ -5372,33 +5479,327 @@ package body Ocarina.Backends.C_Common.BA is
       Is_Put_Value_On_Port : Boolean := False) return Node_Id
    is
       pragma Assert (BATN.Kind (Node) = BATN.K_Factor);
-   begin
-      --  if BATN.Is_Abs (Node) then
-      --     --  We must add the library #include <stdlib.h>
-      --     --  in order to be able to use their functions
-      --     --  abs (x), pow (x,y)
-      --     --
-      --     Display_Error ("Abs not treated yet", Fatal => True);
-      --  elsif BATN.Is_Not (Node) then
-      --     Op := CTU.Op_Not;
-      --  end if;
+      use type Ocarina.AADL_Values.Literal_Type;
 
+      type Power_Operand is record
+         Type_Name    : Name_Id := No_Name;
+         Is_Signed    : Boolean := True;
+         Literal_Node : Node_Id := No_Node;
+         Is_Negative  : Boolean := False;
+      end record;
+      Signed_Max : constant Unsigned_Long_Long := 2 ** 63 - 1;
+      Base_Info, Exponent_Info : Power_Operand;
+      Base_Expr, Exponent_Expr : Node_Id;
+
+      function Identifier (Spelling : String) return Node_Id is
+      begin
+         return Make_Defining_Identifier (Get_String_Name (Spelling), False);
+      end Identifier;
+
+      function Integer_Literal (Magnitude : Unsigned_Long_Long) return Node_Id
+      is
+      begin
+         return Make_Literal (CV.New_Int_Value (Magnitude, 1, 10));
+      end Integer_Literal;
+
+      --  Resolve only declared scalar integers and literal operands.
+      --  Parentheses are transparent; compound expressions need a separate
+      --  type analysis and must not silently inherit their first variable.
+      function Operand_Type
+        (Operand_Node : Node_Id;
+         Negate       : Boolean := False;
+         Unary_Sign   : Boolean := False) return Power_Operand
+      is
+         Items : List_Id := No_List;
+         First_Item, Variable_Node, Data_Instance : Node_Id;
+         Result_Info : Power_Operand;
+      begin
+         case BATN.Kind (Operand_Node) is
+            when BATN.K_Literal =>
+               declare
+                  Literal_Value : constant Ocarina.AADL_Values.Value_Type :=
+                    Ocarina.AADL_Values.Value (BATN.Value (Operand_Node));
+               begin
+                  if Literal_Value.T = Ocarina.AADL_Values.LT_Integer then
+                     Result_Info.Literal_Node := Operand_Node;
+                     Result_Info.Is_Negative := Literal_Value.ISign /= Negate;
+                     if Result_Info.Is_Negative
+                       and then Literal_Value.IVal > Signed_Max + 1
+                     then
+                        Display_Located_Error
+                          (BATN.Loc (Operand_Node),
+                           "Integer power literal exceeds signed 64-bit range",
+                           Fatal => True);
+                     end if;
+                     Result_Info.Is_Signed := Result_Info.Is_Negative
+                       or else Literal_Value.IVal <= Signed_Max;
+                     --  Literals have no classifier.  Give them an explicit
+                     --  64-bit integer type, independent of native int size.
+                     Result_Info.Type_Name := Get_String_Name
+                       (if Result_Info.Is_Signed then "int64_t"
+                        else "uint64_t");
+                     return Result_Info;
+                  end if;
+               end;
+            when BATN.K_Identifier =>
+               if not Unary_Sign and then Present (Subprogram_Root) then
+                  Variable_Node := Find_BA_Variable
+                    (Operand_Node, Get_Behavior_Specification
+                       (Subprogram_Root));
+                  if Present (Variable_Node) then
+                     Data_Instance := AAN.Default_Instance
+                       (BATN.Corresponding_Declaration
+                          (BATN.Classifier_Ref (Variable_Node)));
+                     if Present (Data_Instance) and then
+                       Get_Data_Representation (Data_Instance) = Data_Integer
+                     then
+                        Result_Info.Type_Name := CTN.Name
+                          (Map_C_Data_Type_Designator (Data_Instance));
+                        --  The existing C mapping uses signed int when no
+                        --  size is specified, irrespective of Number_Rep.
+                        Result_Info.Is_Signed :=
+                          Get_Data_Size (Data_Instance).S = 0 or else
+                          Get_Number_Representation (Data_Instance) = Signed;
+                        return Result_Info;
+                     end if;
+                  end if;
+               end if;
+            when BATN.K_Property_Constant =>
+               return Operand_Type
+                 (BATN.Identifier (Operand_Node), Negate, Unary_Sign);
+            when BATN.K_Value_Variable =>
+               if not BATN.Is_Count (Operand_Node)
+                 and then not BATN.Is_Fresh (Operand_Node)
+                 and then not BATN.Is_Updated (Operand_Node)
+               then
+                  return Operand_Type
+                    (BATN.Identifier (Operand_Node), Negate, Unary_Sign);
+               end if;
+            when BATN.K_Name =>
+               if BANu.Is_Empty (BATN.Array_Index (Operand_Node)) then
+                  Items := BATN.Idt (Operand_Node);
+               end if;
+            when BATN.K_Data_Component_Reference =>
+               Items := BATN.Identifiers (Operand_Node);
+            when BATN.K_Value_Expression =>
+               Items := BATN.Relations (Operand_Node);
+            when BATN.K_Relation =>
+               Items := BATN.Simple_Exprs (Operand_Node);
+            when BATN.K_Simple_Expression =>
+               Items := BATN.Term_And_Operator (Operand_Node);
+               if BANu.Length (Items) = 2 then
+                  First_Item := BATN.First_Node (Items);
+                  if BATN.Kind (First_Item) = BATN.K_Operator then
+                     if Evaluate_BA_Operator (First_Item) = Op_Minus then
+                        return Operand_Type
+                          (BATN.Next_Node (First_Item), not Negate, True);
+                     elsif Evaluate_BA_Operator (First_Item) = Op_Plus then
+                        return Operand_Type
+                          (BATN.Next_Node (First_Item), Negate, True);
+                     end if;
+                  end if;
+               end if;
+            when BATN.K_Term =>
+               Items := BATN.Factors (Operand_Node);
+            when BATN.K_Factor =>
+               if No (BATN.Upper_Value (Operand_Node))
+                 and then not BATN.Is_Not (Operand_Node)
+                 and then not BATN.Is_Abs (Operand_Node)
+               then
+                  return Operand_Type
+                    (BATN.Lower_Value (Operand_Node), Negate, Unary_Sign);
+               end if;
+            when others =>
+               null;
+         end case;
+         if not BANu.Is_Empty (Items) and then BANu.Length (Items) = 1 then
+            return Operand_Type
+              (BATN.First_Node (Items), Negate, Unary_Sign);
+         end if;
+         Display_Located_Error
+           (BATN.Loc (Operand_Node),
+            "Cannot infer integer power operand type: use a declared "
+            & "BA integer variable or an integer literal; compound "
+            & "operands are not supported", Fatal => True);
+         return Result_Info;
+      end Operand_Type;
+
+      function Literal_Expression (Info : Power_Operand) return Node_Id is
+         Magnitude : constant Unsigned_Long_Long := Ocarina.AADL_Values.Value
+           (BATN.Value (Info.Literal_Node)).IVal;
+         Literal_Expr : Node_Id;
+      begin
+         Add_Include
+           (Make_Include_Clause (Identifier ("stdint"), Local => False));
+         if Info.Is_Negative then
+            --  Spell the signed minimum without an out-of-range positive
+            --  signed token or a negation of the signed minimum itself.
+            Literal_Expr := Make_Expression
+              (Integer_Literal (0), Op_Minus, Make_Call_Profile
+                 (Identifier ("INT64_C"), Make_List_Id
+                    (Integer_Literal
+                       (Unsigned_Long_Long'Min (Magnitude, Signed_Max)))));
+            if Magnitude > Signed_Max then
+               Literal_Expr := Make_Expression
+                 (Literal_Expr, Op_Minus, Integer_Literal (1));
+            end if;
+            return Literal_Expr;
+         end if;
+         return Make_Call_Profile
+           (Identifier (if Info.Is_Signed then "INT64_C" else "UINT64_C"),
+            Make_List_Id (Integer_Literal (Magnitude)));
+      end Literal_Expression;
+
+      function Ensure_Power_Helper return Name_Id is
+         Helper_Name : constant Name_Id := Get_String_Name
+           ("ocarina_ba_power_" & Get_Name_String (Base_Info.Type_Name)
+            & "_by_" & Get_Name_String (Exponent_Info.Type_Name));
+         Existing_Node : Node_Id := CTN.First_Node
+           (CTN.Declarations (Current_File));
+         Params : constant List_Id := New_List (CTN.K_Parameter_List);
+         Locals : constant List_Id := New_List (CTN.K_Declaration_List);
+         Body_Stmts : constant List_Id := New_List (CTN.K_Statement_List);
+         Loop_Stmts : constant List_Id := New_List (CTN.K_Statement_List);
+         Multiply_Stmts : constant List_Id := New_List (CTN.K_Statement_List);
+         Square_Stmts : constant List_Id := New_List (CTN.K_Statement_List);
+         Failure_Stmts : constant List_Id := New_List (CTN.K_Statement_List);
+
+         function Product (Left_Name : String) return Node_Id is
+            Left_Value : Node_Id := Identifier (Left_Name);
+         begin
+            if not Base_Info.Is_Signed then
+               --  Prevent narrow unsigned operands from promoting to signed
+               --  int for multiplication.  Assignment restores their width.
+               Add_Include
+                 (Make_Include_Clause (Identifier ("stdint"), Local => False));
+               Left_Value := Make_Type_Conversion
+                 (Identifier ("uintmax_t"), Left_Value);
+            end if;
+            return Make_Expression
+              (Left_Value, Op_Asterisk, Identifier ("ba_power_base"));
+         end Product;
+      begin
+         --  Keep one helper per pair of declared C types in this source.
+         while Present (Existing_Node) loop
+            if CTN.Kind (Existing_Node) = CTN.K_Function_Implementation
+              and then CTN.Name
+                (CTN.Defining_Identifier (CTN.Specification (Existing_Node))) =
+                  Helper_Name
+            then
+               return Helper_Name;
+            end if;
+            Existing_Node := CTN.Next_Node (Existing_Node);
+         end loop;
+         Append_Node_To_List
+           (Make_Parameter_Specification
+              (Identifier ("ba_power_base"),
+               Make_Defining_Identifier (Base_Info.Type_Name, False)), Params);
+         Append_Node_To_List
+           (Make_Parameter_Specification
+              (Identifier ("ba_power_exponent"), Make_Defining_Identifier
+                 (Exponent_Info.Type_Name, False)), Params);
+         Append_Node_To_List
+           (Make_Variable_Declaration
+              (Identifier ("ba_power_result"), Make_Defining_Identifier
+                 (Base_Info.Type_Name, False),
+               Value => Integer_Literal (1)), Locals);
+         Append_Node_To_List
+           (Message_Comment
+              ("Integer power evaluates each operand once at the call site "
+               & "and preserves the declared base and exponent types."),
+            Body_Stmts);
+         if Exponent_Info.Is_Signed then
+            Add_Include
+              (Make_Include_Clause (Identifier ("stdlib"), Local => False));
+            Append_Node_To_List
+              (Message_Comment
+                 ("Negative exponents are outside this integer helper's "
+                  & "supported domain; reject before any conversion."),
+               Body_Stmts);
+            Append_Node_To_List
+              (Make_Call_Profile (Identifier ("abort")), Failure_Stmts);
+            Append_Node_To_List
+              (Make_If_Statement
+                 (Make_Expression
+                    (Identifier ("ba_power_exponent"),
+                     Op_Less, Integer_Literal (0)),
+                  Failure_Stmts), Body_Stmts);
+         end if;
+         Append_Node_To_List
+           (Make_Assignment_Statement
+              (Identifier ("ba_power_result"), Product ("ba_power_result")),
+            Multiply_Stmts);
+         Append_Node_To_List
+           (Make_If_Statement
+              (Make_Expression
+                 (Identifier ("ba_power_exponent"),
+                  Op_Modulo, Integer_Literal (2)),
+               Multiply_Stmts), Loop_Stmts);
+         Append_Node_To_List
+           (Make_Assignment_Statement
+              (Identifier ("ba_power_exponent"), Make_Expression
+                 (Identifier ("ba_power_exponent"),
+                  Op_Slash, Integer_Literal (2))),
+            Loop_Stmts);
+         Append_Node_To_List
+           (Make_Assignment_Statement
+              (Identifier ("ba_power_base"), Product ("ba_power_base")),
+            Square_Stmts);
+         Append_Node_To_List
+           (Message_Comment
+              ("Skip the last unused square: it could overflow even when "
+               & "the final power is representable."), Loop_Stmts);
+         Append_Node_To_List
+           (Make_If_Statement
+              (Identifier ("ba_power_exponent"), Square_Stmts), Loop_Stmts);
+         Append_Node_To_List
+           (Make_While_Statement
+              (Identifier ("ba_power_exponent"), Loop_Stmts), Body_Stmts);
+         Append_Node_To_List
+           (Make_Return_Statement (Identifier ("ba_power_result")),
+            Body_Stmts);
+         Append_Node_To_List
+           (Make_Function_Implementation
+              (Make_Function_Specification
+                 (Make_Defining_Identifier (Helper_Name, False), Params,
+                  Make_Defining_Identifier (Base_Info.Type_Name, False)),
+               Locals, Body_Stmts), CTN.Declarations (Current_File));
+         return Helper_Name;
+      end Ensure_Power_Helper;
+   begin
       if BATN.Is_Not (Node) then
          return Make_Expression
-           (Left_Expr  => Evaluate_BA_Value
+           (Left_Expr => Evaluate_BA_Value
               (BATN.Lower_Value (Node), Is_Out_Parameter,
                Subprogram_Root, Declarations, Statements),
-            Operator   => CTU.Op_Not);
-      else
+            Operator => CTU.Op_Not);
+      elsif No (BATN.Upper_Value (Node)) then
          return Evaluate_BA_Value
            (BATN.Lower_Value (Node), Is_Out_Parameter,
             Subprogram_Root, Declarations, Statements, Is_Put_Value_On_Port);
       end if;
 
-      --  if Present (BATN.Upper_Value (Node)) then
-      --     Display_Error ("Exponent not treated yet", Fatal => True);
-      --  end if;
-
+      Base_Info := Operand_Type (BATN.Lower_Value (Node));
+      Exponent_Info := Operand_Type (BATN.Upper_Value (Node));
+      if Present (Base_Info.Literal_Node) then
+         Base_Expr := Literal_Expression (Base_Info);
+      else
+         Base_Expr := Evaluate_BA_Value
+           (BATN.Lower_Value (Node), Is_Out_Parameter, Subprogram_Root,
+            Declarations, Statements, Is_Put_Value_On_Port);
+      end if;
+      if Present (Exponent_Info.Literal_Node) then
+         Exponent_Expr := Literal_Expression (Exponent_Info);
+      else
+         Exponent_Expr := Evaluate_BA_Value
+           (BATN.Upper_Value (Node), False, Subprogram_Root,
+            Declarations, Statements);
+      end if;
+      --  Return a call expression, not a precomputed statement, so while
+      --  conditions reevaluate the current operands on every iteration.
+      return Make_Call_Profile
+        (Make_Defining_Identifier (Ensure_Power_Helper, False),
+         Make_List_Id (Base_Expr, Exponent_Expr));
    end Evaluate_BA_Factor;
 
    -----------------------
